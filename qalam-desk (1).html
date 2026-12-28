@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Qalam Desk | Clinic Booking Engine</title>
+<meta name="claude:search" content="Interactive English and Arabic sales demo of a WhatsApp AI receptionist for clinics. Try a simulated chat beside a live reception board, estimate missed revenue in QAR and view the setup package.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8F7F4;--card:#fff;--line:#E5E2DC;--ink:#18181B;--mute:#57534E;--teal:#0F4C4C;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0;scrollbar-width:thin;scrollbar-color:#bdb8af transparent}
+html{scroll-behavior:smooth;scroll-padding-top:calc(130px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Manrope,'IBM Plex Sans Arabic',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+[dir=rtl] body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.w{width:min(1120px,100% - 32px);margin:auto}
+header .w{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px 0}
+.brand{font-weight:800;color:var(--teal);margin-inline-end:auto;line-height:1.2}.brand small{display:block;font-weight:500;font-size:11px;color:var(--mute)}
+nav{display:flex;gap:20px;font-size:14px}nav a{color:var(--ink);text-decoration:none;padding:4px 0}
+button,.btn,input,select{font:inherit}
+button,.btn{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;font-size:14px;font-weight:700;text-decoration:none;display:inline-block}
+.p{background:var(--teal);border-color:var(--teal);color:#fff}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+section{padding:clamp(48px,7vw,88px) 0;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.15;font-weight:800}h2{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.25;margin-bottom:20px}h3{font-size:1.05rem;margin-bottom:8px}
+[dir=rtl] h1{line-height:1.4}
+.mute{color:var(--mute)}.row{display:flex;flex-wrap:wrap;gap:8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.phone{width:100%;max-width:390px;margin:auto;border:8px solid var(--ink);border-radius:32px;overflow:hidden;background:#EFEAE2}
+.top{background:var(--card);padding:10px 14px;font-weight:700;font-size:14px;border-bottom:1px solid var(--line)}.top small{display:block;font-weight:400;color:var(--mute)}
+.chat{display:flex;flex-direction:column;gap:8px;padding:12px;font-size:14px}#chat{height:370px;overflow-y:auto}
+.m{max-width:85%;padding:8px 11px;border-radius:10px;background:#fff;align-self:flex-start;white-space:pre-line;overflow-wrap:anywhere;text-align:start}
+.m.me{background:#DCF8C6;align-self:flex-end}.m.sys{align-self:center;background:var(--bg);color:var(--mute);font-size:12px}.m time{display:block;font-size:10px;color:var(--mute);text-align:end}
+#chips{padding:8px;background:var(--card);max-height:112px;overflow-y:auto}#chips button{font-size:12px;padding:6px 10px}
+.send{display:flex;gap:6px;padding:8px;background:var(--card)}
+input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:var(--card);color:var(--ink)}
+input[type=range]{padding:0;border:0;accent-color:var(--teal)}
+ol.j{padding-inline-start:20px}ol.j li{margin-bottom:10px}
+dl>div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}dt{color:var(--mute)}dd{font-weight:700;text-align:end}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.steps span{font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:20px;color:var(--mute)}.steps .on{background:var(--teal);color:#fff;border-color:var(--teal)}
+label{display:block;margin-bottom:16px;font-weight:700;font-size:14px}label input,label select{margin-top:6px}
+.big{font-size:clamp(2rem,5vw,3rem);font-weight:800;color:var(--teal);line-height:1.3}
+dialog{margin:auto;width:min(440px,100% - 24px);max-height:90dvh;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--card);color:var(--ink)}dialog::backdrop{background:#18181b99}
+textarea{width:100%;height:150px;font-family:inherit;font-size:13px;margin-top:10px;padding:8px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 390px;grid-template-areas:"copy phone" "board phone";gap:24px 48px;align-items:start}.copy{grid-area:copy}.hero .phone{grid-area:phone;margin:0}.board{grid-area:board}.hero{padding:32px 0 48px}.hero h1{font-size:clamp(1.9rem,3.6vw,2.8rem)}
+.pilot{border:1px solid var(--teal);color:var(--teal);border-radius:8px;padding:8px 12px;font-weight:800;font-size:14px;margin-bottom:18px}
+#dr{margin:0 0 0 auto;height:100%;max-height:100dvh;width:min(360px,100%);border-radius:0}
+[hidden]{display:none!important}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "phone" "board"}.hero .phone{margin:auto}}
+s{color:var(--mute);font-size:.6em}#roiOut dt,#roiOut dd{white-space:nowrap;font-size:14px}
+#rec{position:fixed;inset:0;z-index:50;background:#18181B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px}
+#frame{position:relative;direction:ltr;overflow:hidden;flex:none}#stage{position:absolute;top:0;left:0;width:540px;height:960px;transform-origin:0 0;background:var(--bg);display:flex;flex-direction:column;align-items:center;padding:28px 18px}
+[dir=rtl] #stage{direction:rtl}
+#cap{font-size:25px;line-height:1.4;font-weight:800;color:var(--teal);text-align:center;height:96px;flex:none}
+#fit{margin:auto;direction:ltr;overflow:visible}#hold{transform-origin:0 0}[dir=rtl] #hold{direction:rtl}
+#hold .two{grid-template-columns:1fr;gap:14px}#hold .phone{margin:0;max-width:none}#hold #chat{height:500px}#hold .book,#hold #hand,#hold #staff{display:none}#hold .card{padding:16px}#hold ol.j li{margin-bottom:3px}
+#bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;color:#fff;font-size:12px}
+footer{padding:28px 0;font-size:13px;color:var(--mute)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}nav{order:3;width:100%;justify-content:space-between}header .w>button{padding:6px 10px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="w"><div class="brand">Qalam Desk<small data-ar="محرك حجوزات العيادات">Clinic Booking Engine</small></div>
+<nav><a href="#problem" data-ar="المشكلة">Problem</a><a href="#demo" data-ar="جرّب العرض">Live Demo</a><a href="#roi" data-ar="العائد">ROI</a><a href="#pricing" data-ar="الأسعار">Pricing</a></nav>
+<button id="lang" type="button">العربية</button><button type="button" class="p book" data-ar="احجز مكالمة">Book Setup Call</button></div></header>
+<main>
+<section class="hero"><div class="w grid"><div class="copy"><h1 data-ar="حوّل رسائل واتساب الفائتة بعد الدوام إلى حجوزات مدفوعة.">Turn missed after-hours WhatsApp messages into paid clinic bookings.</h1>
+<p class="mute" style="margin:18px 0 24px" data-ar="يرد بالعربية أو الإنجليزية، ويحجز الموعد، ويرسل رابط العربون، ثم يذكّر المريض قبل ٢٤ ساعة.">It answers in Arabic or English, books the slot, sends a deposit link and reminds the patient 24 hours before.</p>
+<div class="row"><a class="btn p" href="#demo" hidden data-ar="جرّب محادثة العيادة">Try Live Clinic Chat</a><a class="btn" href="#roi" data-ar="احسب الإيراد الضائع">Calculate Missed Revenue</a></div><div class="row" id="scen" style="margin-top:20px"></div></div><div class="phone" id="demo"><div class="top" data-ar="{header}">{header}<small id="mode"></small></div>
+<div class="chat" id="chat" aria-live="polite"></div><div class="row" id="chips"></div>
+<div class="send"><input id="text" autocomplete="off"><button type="button" class="p" id="send" data-ar="إرسال">Send</button></div></div>
+<div class="board"><div class="card"><h3 data-ar="لوحة الاستقبال المباشرة">Live Clinic Reception Board</h3><div class="steps" id="steps"></div><dl id="board"></dl>
+<h3 style="margin-top:18px" data-ar="التقويم">Calendar</h3><dl id="cal"></dl>
+<h3 style="margin-top:18px" data-ar="التذكيرات">Reminders</h3><p class="mute" id="rem"></p>
+<div class="row" style="margin-top:16px"><button type="button" id="hand" aria-pressed="false"></button><button type="button" id="staff" hidden data-ar="إرسال رد الموظف">Send staff reply</button></div></div></div></div></section>
+
+<section id="problem"><div class="w"><h2 data-ar="رسالة واحدة، ونتيجتان">One message, two outcomes</h2><div class="two">
+<div class="card"><h3 data-ar="بدون أتمتة: الاستقبال اليدوي">Without automation: manual front desk</h3><ol class="j">
+<li data-ar="١٠:٤٢ م: مريضة تراسل {clinic}">10:42 PM: a patient messages {clinic}</li><li data-ar="٩:١٥ ص في اليوم التالي: تُقرأ الرسالة">9:15 AM next day: the message is seen</li><li data-ar="رسائل متبادلة لإيجاد موعد">Back-and-forth to find an open time</li><li data-ar="تكون قد حجزت في عيادة أخرى">She has already booked elsewhere</li></ol><p class="big" data-ar="٠ ر.ق">QAR 0</p></div>
+<div class="card" style="border-color:var(--teal)"><h3 data-ar="مع قلم ديسك">With Qalam Desk</h3><ol class="j">
+<li data-ar="١٠:٤٢ م: رد بلغتها خلال ثوانٍ">10:42 PM: a reply in her language within seconds</li><li data-ar="أسئلة عن العلاج والتأمين">Treatment and insurance questions answered</li><li data-ar="تختار موعداً متاحاً">She picks a live slot</li><li data-ar="تدفع العربون">She pays the booking deposit</li><li data-ar="يُسجّل الموعد ويُجدول التذكير">Calendar entry made and 24h reminder queued</li></ol><p class="big" data-ar="عربون {dep}">{dep} deposit</p></div></div></div></section>
+
+<section id="roi"><div class="w"><h2 data-ar="كم تخسر عيادتك؟">What is slow replying costing you?</h2><div class="two"><div class="card">
+<label><span data-ar="استفسارات بلا رد أو برد متأخر أسبوعياً">Unanswered or slow inquiries per week</span>: <output id="o1"></output><input type="range" id="r1" min="1" max="100" value="18"></label>
+<label><span data-ar="متوسط قيمة العلاج (ر.ق)">Average treatment value (QAR)</span><input type="number" id="r2" min="0" step="100" value="2200"></label>
+<label><span data-ar="النسبة المستردة كحجوزات">Share recovered into booked patients</span>: <output id="o3"></output><input type="range" id="r3" min="5" max="60" value="25"></label></div>
+<div class="card"><p class="mute" data-ar="الإيراد المسترد شهرياً (تقديري)">Estimated revenue recovered per month</p><p class="big" id="mr" aria-live="polite"></p><dl id="roiOut"></dl>
+<p class="mute" style="font-size:13px;margin-top:12px" data-ar="تقدير مبني على أرقامك وليس ضماناً. الإيراد ليس ربحاً.">An estimate from your inputs, not a guarantee. Revenue is not profit, and setup is not deducted from the monthly figure.</p></div></div></div></section>
+
+<section id="pricing"><div class="w two"><div class="card"><p class="pilot" data-ar="تجربة ١٤ يوماً لما بعد الدوام — ١٬٥٠٠ ر.ق (تُخصم من الإعداد)">14-Day After-Hours Pilot — QAR 1,500 (credited toward setup)</p><h2 data-ar="باقة واحدة واضحة">One clear package</h2>
+<p class="big"><s data-ar="١٨٬٠٠٠ ر.ق">QAR 18,000</s> <span data-ar="٦٬٥٠٠ ر.ق">QAR 6,500</span></p><p data-ar="الإعداد لمرة واحدة: ٥٠٪ عند البدء و٥٠٪ عند الإطلاق">One-time setup and onboarding: 50% to start, 50% on go-live</p>
+<p class="big" data-ar="٢٬٥٠٠ ر.ق / شهرياً">QAR 2,500 / month</p><p data-ar="نصوص ثنائية اللغة، ربط التقويم، التذكيرات، روابط العربون، وتحسين مستمر">Bilingual scripts, calendar sync, reminder flows, deposit links and ongoing tuning</p>
+<button type="button" class="p book" style="margin-top:18px" data-ar="احجز مكالمة الإعداد">Book Setup Call</button></div>
+<div><h2 data-ar="الإطلاق خلال ٧ أيام">Live in 7 days</h2><dl>
+<div><dt data-ar="اليوم ١–٢">Day 1–2</dt><dd data-ar="قواعد العلاجات ونبرة الرد">Treatment rules and tone</dd></div>
+<div><dt data-ar="اليوم ٣–٤">Day 3–4</dt><dd data-ar="ربط واتساب للأعمال والتقويم">WhatsApp Business API and calendar</dd></div>
+<div><dt data-ar="اليوم ٥–٦">Day 5–6</dt><dd data-ar="اختبار مع فريق الاستقبال">Test scenarios with the front desk</dd></div>
+<div><dt data-ar="اليوم ٧">Day 7</dt><dd data-ar="الإطلاق">Live launch</dd></div></dl>
+<p class="mute" style="margin-top:12px;font-size:13px" data-ar="الجدول يفترض توثيق النشاط لدى Meta وتوفر الوصول للتقويم.">The timeline assumes Meta business verification is in place and calendar access is provided.</p></div></div></section>
+</main>
+<footer class="w" data-ar="معاينة توضيحية أُعدّت لـ {clinic}. الأسعار والمواعيد والمرضى أمثلة، ولا يوجد ربط بأنظمة العيادة ولا تُرسل مدفوعات حقيقية.">Sample preview prepared for {clinic}. Prices, times and patients are illustrative. Nothing is connected to clinic systems and no real payments are taken.</footer>
+
+<dialog id="dlg" aria-labelledby="dh"><h3 id="dh" data-ar="احجز مكالمة الإعداد">Book a setup call</h3>
+<form id="f"><label><span data-ar="اسمك">Your name</span><input id="n" required autocomplete="name"></label><label><span data-ar="اسم العيادة">Clinic name</span><input id="c" required></label><label><span data-ar="رقم الهاتف">Phone number</span><input id="ph" type="tel" required placeholder="+974" dir="ltr"></label>
+<div class="row"><button type="button" class="p" id="make" data-ar="جهّز الطلب">Prepare request</button><button type="button" id="close" data-ar="إغلاق">Close</button></div></form><p id="stat" role="status"></p><div id="done" hidden><h3 data-ar="بقيت خطوة واحدة">One step left</h3><ol class="j"><li data-ar="أرسل الرسالة الجاهزة عبر واتساب">Send the prepared message on WhatsApp</li><li data-ar="نتفق على وقت للمكالمة">We agree a time for the call</li><li data-ar="نختار التجربة أو الإعداد الكامل">We choose the pilot or the full setup</li></ol><div id="out"></div><button type="button" id="close2" data-ar="إغلاق">Close</button></div></dialog>
+<dialog id="dr" aria-label="Sales demo personalizer"><h3>Sales Demo Personalizer</h3><form id="pf" dir="ltr">
+<label>Clinic name<input name="clinic"></label><label>Clinic name in Arabic (optional)<input name="clinicAr" dir="rtl"></label>
+<label>WhatsApp header (blank = clinic name)<input name="header"></label><label>District<select name="area"></select></label>
+<label>Lead doctor<input name="doctor" placeholder="Dr. Tariq Haddad"></label><label>Doctor in Arabic (optional)<input name="doctorAr" dir="rtl"></label>
+<label>Booking deposit (QAR)<input name="deposit" type="number" min="0"></label><label>Inquiries per week<input name="weekly" type="number" min="1" max="100"></label>
+<label>Treatment value (QAR)<input name="value" type="number" min="0"></label><label>Recovered share (%)<input name="rate" type="number" min="5" max="60"></label>
+<div class="row"><button type="button" class="p" id="copy">Copy Personalized Link</button><button type="button" id="dclose">Close</button><button type="button" id="ropen">Record 35s Demo</button></div></form><p id="cs" role="status"></p><input id="link" readonly hidden dir="ltr" aria-label="Personalized link"></dialog>
+
+<script>
+// Put your WhatsApp number here (digits with country code) so requests reach you.
+const MY_WHATSAPP='';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let ar=false,sc=0,S,run=0,REC=false;
+const HOSTED_URL=''; // your GitHub Pages address for this file
+const AREAS={'Lusail':'لوسيل','West Bay':'الخليج الغربي','Al Sadd':'السد','Al Waab':'الوعب','The Pearl':'اللؤلؤة','Al Rayyan':'الريان'};
+const KEYS=['clinic','clinicAr','header','area','doctor','doctorAr','deposit','weekly','value','rate'];
+const Q=new URLSearchParams(location.search),C={};
+KEYS.forEach(k=>C[k]=(Q.get(k)||'').trim().slice(0,60));
+const num=(v,d,a,b)=>v===''||isNaN(v)?d:Math.min(b,Math.max(a,+v));
+const clinic=()=>ar?C.clinicAr||C.clinic||'لوسيل بيرل لطب الأسنان والتجميل':C.clinic||'Lusail Pearl Dental & Aesthetics';
+const area=l=>{const a=C.area||'Lusail';return l?AREAS[a]||a:a};
+const doc=(i,l)=>(l?C.doctorAr||C.doctor:C.doctor||C.doctorAr)||[['Dr. Tariq Haddad','د. طارق حداد'],['Dr. Mariam Al-Thani','د. مريم آل ثاني'],['Dr. Mariam Al-Thani','د. مريم آل ثاني']][i][l];
+const dep=i=>num(C.deposit,SC[i].dep,0,100000);
+const fill=s=>s.replace(/\{header\}/g,()=>C.header||clinic()).replace(/\{clinic\}/g,clinic).replace(/\{dep\}/g,()=>money(dep(0)));
+const t=(e,a)=>ar?a:e, money=n=>ar?`${Math.round(n).toLocaleString('en')} ر.ق`:`QAR ${Math.round(n).toLocaleString('en')}`;
+// pairs are [English, Arabic]
+const SLOTS=[['Thu 31 Dec, 4:00 PM','الخميس ٣١ ديسمبر، ٤:٠٠ م'],['Sat 2 Jan, 11:30 AM','السبت ٢ يناير، ١١:٣٠ ص'],['Sun 3 Jan, 6:00 PM','الأحد ٣ يناير، ٦:٠٠ م']];
+const SC=[
+{name:['Veneers, English','فينير (إنجليزي)'],lang:0,doc:['Dr. Tariq Haddad','د. طارق حداد'],tr:['Veneers consultation','استشارة فينير'],dep:250,open:['Hi, I’m interested in veneers. Can I book a consultation?','']},
+{name:['Laser, Arabic','ليزر (عربي)'],lang:1,doc:['Dr. Mariam Al-Thani','د. مريم آل ثاني'],tr:['Laser hair removal session','جلسة ليزر لإزالة الشعر'],dep:200,open:['','مساء الخير، أبغي أحجز جلسة ليزر لو سمحتوا']},
+{name:['Reschedule','تغيير موعد'],doc:['Dr. Mariam Al-Thani','د. مريم آل ثاني'],tr:['Skin consultation','استشارة جلدية'],dep:200,open:['Something came up. Can I move my Thursday 4 PM appointment?','صار عندي ظرف، أقدر أغيّر موعد الخميس الساعة ٤؟']}];
+const chatLang=()=>SC[sc].lang??+ar;
+const STAGES=[['New Inquiry','استفسار جديد'],['Qualified','مؤهّل'],['Slot Held','موعد محجوز مؤقتاً'],['Deposit Paid','دُفع العربون'],['Confirmed','مؤكد']];
+function reset(i){sc=i;run++;S={stage:i==2?4:0,slot:i==2?0:null,msgs:[],human:false,busy:false,moved:false,filled:false,asked:false,picking:false};
+add('me',SC[i].open[chatLang()]);
+const l=chatLang();
+if(i==2){S.picking=true;reply([`Of course, no problem. ${doc(2,0)} also has these times. Which suits you?`,`أكيد، ولا يهمك. عند ${doc(2,1)} هالمواعيد، أي واحد يناسبك؟`][l])}
+else reply([`Good evening, thank you for messaging ${clinic()}. ${doc(0,0)} would be happy to see you. A QAR ${dep(0)} deposit holds your consultation. Will you be using insurance?`,`مساء النور، حياك الله في ${clinic()}. جلسة الليزر مع ${doc(1,1)}. هل استخدمتي الليزر من قبل، وعندك أي حساسية بالبشرة؟`][i]);}
+function add(who,text){S.msgs.push({who,text,time:who=='sys'?'':'10:'+(42+Math.floor(S.msgs.length/4))+' PM'})}
+function reply(text,after){S.busy=true;const r=run;draw();setTimeout(()=>{if(r!=run)return;S.busy=false;if(!S.human){add('bot',text);after&&after()}draw()},800)}
+function chips(){const l=chatLang(),c=[],q=(e,a,f)=>c.push([[e,a][l],f]);
+const say=(e,a,re,f)=>q(e,a,()=>{add('me',[e,a][l]);f&&f();reply(re[l])});
+const offer=()=>{S.stage=Math.max(S.stage,1);S.picking=true};
+if(S.picking)SLOTS.forEach((s,i)=>{if(sc==2&&i==0)return;q(s[0],s[1],()=>{add('me',s[l]);S.picking=false;S.slot=i;
+if(sc==2){S.moved=true;reply([`Done. You’re moved to ${s[0]} and your deposit moves with you. New reminders are set.`,`تم. نقلنا موعدك إلى ${s[1]} والعربون محفوظ. جدولنا التذكيرات من جديد.`][l],()=>add('sys',t('Thursday 4:00 PM released. Offer queued for the waitlist.','أصبح موعد الخميس ٤:٠٠ م متاحاً وسيُعرض على قائمة الانتظار.')))}
+else{S.stage=2;reply([`I’m holding ${s[0]} for you. A QAR ${dep(sc)} deposit secures it: pay.demo/LP-${dep(sc)} (demo link)`,`حجزنا لك ${s[1]} مؤقتاً. لتأكيده العربون ${dep(sc)} ر.ق: pay.demo/LP-${dep(sc)} (رابط تجريبي)`][l])}})});
+else if(sc==2){if(S.moved&&!S.filled)q('▶ Simulate waitlist patient','▶ محاكاة مريض الانتظار',()=>{S.filled=true;add('sys',t('Waitlist patient Noora accepted Thursday 4:00 PM. Slot refilled.','وافقت نورة من قائمة الانتظار على الخميس ٤:٠٠ م. امتلأ الموعد.'));draw()})}
+else if(S.stage==0){if(sc==0)say('I have insurance','عندي تأمين',['Noted. Veneers are usually cosmetic and not covered, but reception will check your policy. Here are the open times:',''],offer);
+say(sc?'First time, no allergies':'No, I’ll self-pay',sc?'أول مرة وما عندي حساسية':'لا، بدفع بنفسي',['Great, here are the next open times:','ممتاز، بنفحص البشرة قبل الجلسة. هذي أقرب المواعيد:'],offer)}
+else if(S.stage==1)q('Show open times','اعرض المواعيد',()=>{S.picking=true;draw()});
+else if(S.stage==2)q('Simulate deposit payment','محاكاة دفع العربون',()=>{S.stage=3;add('sys',t('Demo payment received','تم استلام الدفعة التجريبية'));reply(['Received, thank you. Reply “Confirm” and I’ll add you to the calendar.','وصلنا العربون، شكراً لك. ارسلي "تأكيد" عشان نثبّت الموعد.'][l])});
+else if(S.stage==3)q('Confirm','تأكيد',()=>{add('me',['Confirm','تأكيد'][l]);S.stage=4;reply(['Confirmed. You’ll get a reminder 24 hours before and our location pin 2 hours before.','تم التأكيد. بيوصلك تذكير قبل ٢٤ ساعة وموقعنا قبل ساعتين.'][l])});
+return c}
+const INTENTS=[
+[/human|staff|someone|call me|موظف|(^|\s)أحد(\s|$)|اتصل/i,'human'],
+[/pain|hurt|downtime|recover|ألم|يعور|يوجع|تعافي/i,['Most patients report mild discomfort, and downtime is usually short. It varies, so the doctor will explain what to expect for you.','أغلب المرضى يحسون بانزعاج خفيف والتعافي عادة سريع. يختلف من شخص لآخر، والدكتور بيوضح لك حالتك.']],
+[/female|lady doctor|دكتورة|طبيبة/i,['Yes, Dr. Mariam Al-Thani is our female doctor for skin and laser. For veneers, reception can check female dentist availability.','أكيد، د. مريم آل ثاني للجلدية والليزر. وللفينير يتأكد الاستقبال من توفر طبيبة أسنان.']],
+[/insur|تأمين/i,['Cover depends on your policy, and cosmetic treatments are often excluded. Send your insurer’s name and reception will check.','التغطية حسب بوليصتك، وغالباً التجميلي غير مشمول. ارسل اسم شركة التأمين ويتأكد لك الاستقبال.']],
+[/park|مواقف|موقف|باركن/i,['Yes, there is patient parking in the building. We send the location pin before your visit.','إيه، فيه مواقف للمرضى في المبنى، ونرسل لك الموقع قبل الموعد.']],
+[/where|location|address|west bay|lusail|وين|موقع|عنوان|لوسيل|الخليج الغربي/i,['We’re in Lusail, about 20 minutes from West Bay depending on traffic. We don’t have a West Bay branch.','إحنا في لوسيل، تقريباً ٢٠ دقيقة من الخليج الغربي حسب الزحمة. ما عندنا فرع هناك.']],
+[/price|cost|how much|سعر|بكم|(^|\s)كم(\s|$)/i,['Veneers consultation QAR 250, skin consultation QAR 200, laser from QAR 450, veneers from QAR 2,200 per tooth. The doctor confirms the final plan.','استشارة الفينير ٢٥٠ ر.ق، الجلدية ٢٠٠ ر.ق، الليزر من ٤٥٠ ر.ق، والفينير من ٢٬٢٠٠ ر.ق للسن. الدكتور يأكد الخطة النهائية.']],
+[/book|appointment|slot|time|move|resched|cancel|حجز|احجز|موعد|أغيّر|الغي|إلغاء/i,'slots'],
+[/^(hi|hello|hey)|مرحبا|السلام|هلا/i,['Hello, and welcome. How can I help you today?','هلا وغلا، كيف نقدر نخدمك؟']]];
+function send(){const v=$('#text').value.trim();if(!v||S.busy)return;$('#text').value='';add('me',v);if(S.human){draw();return}
+if(S.stage==3&&/confirm|تأكيد|أكد/i.test(v)){S.stage=4;reply(['Confirmed. Your reminders are set.','تم التأكيد وجدولنا التذكيرات.'][/[\u0600-\u06FF]/.test(v)?1:0]);return}
+const l=/[\u0600-\u06FF]/.test(v)?1:0;let hit=INTENTS.find(x=>x[0].test(v));
+if(hit&&Array.isArray(hit[1])){const k=hit[1][0];
+if(/^We’re in/.test(k))hit=[0,[`We’re in ${area(0)}. We send the location pin before your visit.`,`إحنا في ${area(1)}، ونرسل لك الموقع قبل الموعد.`]];
+else if(/female doctor/.test(k))hit=[0,['Reception will confirm which female doctors are available for your treatment.','الاستقبال بيأكد لك الطبيبات المتوفرات لعلاجك.']];
+else if(/parking/.test(k))hit=[0,['Reception will confirm parking details, and we send the location pin before your visit.','الاستقبال بيأكد لك تفاصيل المواقف، ونرسل الموقع قبل الموعد.']];
+else if(/^Veneers consultation/.test(k))hit=[0,[`Sample pricing: veneers from QAR 2,200 per tooth, laser from QAR 450. The booking deposit is QAR ${dep(sc)}. The doctor confirms the final plan.`,`أسعار تقريبية للتوضيح: الفينير من ٢٬٢٠٠ ر.ق للسن والليزر من ٤٥٠ ر.ق. عربون الحجز ${dep(sc)} ر.ق، والدكتور يأكد الخطة.`]]}
+if(hit&&hit[1]=='slots'){const can=sc==2?!S.moved:S.stage<3;if(can){S.stage=Math.max(S.stage,1);S.picking=true}reply((can?['Sure, choose one of these times.','أكيد، اختار من هالمواعيد.']:['I’ll ask reception to help with that change.','بخلي الاستقبال يساعدك بالتغيير.'])[l])}
+else if(hit&&hit[1]!='human')reply(hit[1][l]);
+else reply(['I want to get this right, so I’m passing it to our reception team.','عشان أعطيك جواب صحيح، بحوّل سؤالك لفريق الاستقبال.'][l],()=>{S.human=true})}
+function rows(el,list){el.replaceChildren(...list.map(([a,b])=>{const d=document.createElement('div'),x=document.createElement('dt'),y=document.createElement('dd');x.textContent=a;y.textContent=b;d.append(x,y);return d}))}
+function btn(label,f,cls){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=f;if(cls)b.className=cls;return b}
+function draw(){const s=SC[sc],L=+ar;
+$('#scen').replaceChildren(...SC.map((x,i)=>{const b=btn(x.name[L],()=>reset(i),i==sc?'p':'');b.setAttribute('aria-pressed',i==sc);return b}));
+const msgs=S.msgs.map(m=>{const d=document.createElement('div');d.className='m '+(m.who=='me'?'me':m.who=='sys'?'sys':'');d.dir='auto';d.textContent=m.text;if(m.time){const x=document.createElement('time');x.textContent=m.time;d.append(x)}return d});
+if(S.busy){const d=document.createElement('div');d.className='m';d.textContent='…';msgs.push(d)}
+$('#chat').replaceChildren(...msgs);$('#chat').scrollTop=1e6;
+$('#chips').replaceChildren(...(S.busy||S.human||(REC&&!S.picking)?[]:chips()).map(([x,f])=>btn(x,()=>{f();draw()})));
+$('#mode').textContent=S.human?t('Reception staff handling','موظف الاستقبال يرد'):t('Automated assistant','المساعد الآلي');
+$('#text').placeholder=t('Ask about price, parking, pain…','اسأل عن السعر أو المواقف أو الألم…');$('#text').setAttribute('aria-label',t('Your message','رسالتك'));
+$('#steps').replaceChildren(...STAGES.map((x,i)=>{const e=document.createElement('span');e.textContent=x[L];if(i==S.stage){e.className='on';e.setAttribute('aria-current','step')}return e}));
+const slot=S.slot==null?t('Not selected','لم يُحدد'):SLOTS[S.slot][L];
+rows($('#board'),[[t('Patient','المريض'),[['Sara M.','سارة م.'],['Hessa A.','حصة ع.'],['Fatima K.','فاطمة ك.']][sc][L]],[t('Practitioner','الطبيب'),doc(sc,L)],[t('Treatment','العلاج'),s.tr[L]],[t('Date and time','التاريخ والوقت'),slot],[t('Deposit','العربون'),money(dep(sc))+' · '+(S.stage>=3?t('paid','مدفوع'):t('due','مستحق'))]]);
+const cal=SLOTS.map((x,i)=>[x[L],i==S.slot&&S.stage>=2?(S.stage==4?t('Booked','محجوز'):t('Held','محجوز مؤقتاً')):sc==2&&i==0&&S.moved?(S.filled?t('Refilled: Noora','امتلأ: نورة'):t('Freed','متاح')):t('Open','متاح')]);rows($('#cal'),cal);
+$('#rem').textContent=S.stage==4?t('Queued: 24h WhatsApp confirmation and 2h location pin.','مجدولة: تأكيد قبل ٢٤ ساعة وموقع العيادة قبل ساعتين.'):t('Queued once the booking is confirmed.','تُجدول بعد تأكيد الحجز.');
+$('#hand').textContent=S.human?t('Return to assistant','إعادة للمساعد'):t('Human handover','تحويل للموظف');$('#hand').setAttribute('aria-pressed',S.human);$('#staff').hidden=!S.human}
+$('#send').onclick=send;$('#text').onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing)send()};
+$('#hand').onclick=()=>{S.human=!S.human;add('sys',S.human?t('Reception has taken over','تولّى الاستقبال المحادثة'):t('Assistant resumed','عاد المساعد'));draw()};
+$('#staff').onclick=()=>{add('bot',['Hello, this is Reem from reception. I’m checking that for you now.','هلا، معك ريم من الاستقبال. أتأكد لك الحين.'][chatLang()]);draw()};
+function roi(){const w=+$('#r1').value,v=Math.max(0,+$('#r2').value||0),p=+$('#r3').value,n=w*52/12*p/100,m=n*v;
+$('#o1').textContent=w;$('#o3').textContent=p+'%';$('#mr').textContent=money(m);
+rows($('#roiOut'),[[t('Recovered patients per month','مرضى مستردون شهرياً'),n.toFixed(1)],[t('Recovered revenue per year','الإيراد المسترد سنوياً'),money(m*12)],[t('Monthly, after QAR 2,500 retainer','الصافي بعد الاشتراك الشهري'),(m<2500?'−':'')+money(Math.abs(m-2500))],[t('First year, after setup and retainer','السنة الأولى بعد الإعداد والاشتراك'),(m*12<36500?'−':'')+money(Math.abs(m*12-36500))]])}
+$$('#r1,#r2,#r3').forEach(e=>e.oninput=roi);
+// translate static text: keeps any child elements (time, small) in place
+const node=e=>[...e.childNodes].find(n=>n.nodeType==3&&n.textContent.trim());
+$$('[data-ar]').forEach(e=>e.dataset.en=node(e).textContent);
+function paint(){$$('[data-ar]').forEach(e=>node(e).textContent=fill(ar?e.dataset.ar:e.dataset.en));
+document.title=(C.clinic?C.clinic+' | ':'')+'Qalam Desk';reset(sc);roi()}
+function defaults(){$('#r1').value=num(C.weekly,18,1,100);$('#r2').value=num(C.value,2200,0,1e7);$('#r3').value=num(C.rate,25,5,60)}
+$('#lang').onclick=()=>{ar=!ar;document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';$('#lang').textContent=ar?'English':'العربية';paint()};
+const pf=$('#pf'),dr=$('#dr');
+pf.area.replaceChildren(...Object.keys(AREAS).map(a=>new Option(a)));
+if(C.area&&!AREAS[C.area])pf.area.add(new Option(C.area));
+const shown={area:'Lusail',deposit:250,weekly:18,value:2200,rate:25};
+KEYS.forEach(k=>pf.elements[k].value=C[k]||shown[k]||'');
+// only changed fields are stored, so untouched ones keep their defaults
+pf.oninput=e=>{const k=e.target.name;C[k]=e.target.value.trim().slice(0,60);defaults();paint();$('#link').hidden=true;$('#cs').textContent=''};
+pf.onsubmit=e=>e.preventDefault();
+const openDr=()=>{if(!REC&&!dr.open&&!$('#dlg').open)dr.showModal()};
+addEventListener('keydown',e=>{if(e.shiftKey&&e.code=='KeyD'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select')){e.preventDefault();openDr()}});
+$('.brand').onclick=e=>{if(e.detail==3)openDr()};
+$('#dclose').onclick=()=>dr.close();
+$('#copy').onclick=()=>{const own=/^https?:/.test(location.protocol)&&!/claude/.test(location.hostname),base=HOSTED_URL||(own?location.origin+location.pathname:'');
+if(!base){$('#cs').textContent='Personalized links need this file on your own hosting, such as GitHub Pages.';return}
+const u=new URL(base);KEYS.forEach(k=>C[k]&&u.searchParams.set(k,C[k]));const box=$('#link');box.value=u.href;box.hidden=false;
+const manual=()=>{box.select();$('#cs').textContent='Select and copy the link below.'};
+navigator.clipboard?navigator.clipboard.writeText(u.href).then(()=>$('#cs').textContent='Link copied.',manual):manual()};
+$$('.book').forEach(b=>b.onclick=()=>{$('#f').hidden=false;$('#dh').hidden=false;$('#done').hidden=true;$('#stat').textContent='';$('#dlg').showModal()});$('#close2').onclick=()=>$('#dlg').close();$('#close').onclick=()=>$('#dlg').close();
+$('#f').onsubmit=e=>{e.preventDefault();$('#make').click()};
+$('#make').onclick=()=>{if(!$('#f').reportValidity())return;
+const msg=t('Qalam Desk setup call request','طلب مكالمة إعداد قلم ديسك')+` (${clinic()})`+`\n${$('#n').value}\n${$('#c').value}\n${$('#ph').value}`;
+const l=document.createElement('a');l.className='btn p';l.target='_blank';l.rel='noopener';l.href=`https://wa.me/${MY_WHATSAPP}?text=${encodeURIComponent(msg)}`;l.textContent=t('Send on WhatsApp','أرسل عبر واتساب');l.style.marginBottom='8px';
+$('#out').replaceChildren(l);$('#f').hidden=true;$('#dh').hidden=true;$('#done').hidden=false;$('#stat').textContent=t('Your request is ready but not sent yet.','طلبك جاهز ولم يُرسل بعد.')};
+defaults();paint();if(Q.has('setup'))openDr();
+// ---- 35s sales video mode: moves the real components into a 9:16 stage, then puts them back ----
+const box=document.createElement('div');box.id='rec';box.hidden=true;
+box.innerHTML='<div id="frame"><div id="stage"><p id="cap"></p><div id="fit"><div id="hold"></div></div></div></div><div id="bar" dir="ltr"><button type="button" class="p" id="rgo">Record</button><button type="button" id="rpp">Play</button><button type="button" id="rre">Restart</button><button type="button" id="rlang"></button><button type="button" id="rx">Close</button><span id="rs" role="status"></span></div>';
+document.body.append(box);
+const CAP=[['10:42 PM — Reception is closed','١٠:٤٢ م — الاستقبال مغلق'],['A reply in seconds, not tomorrow','الرد خلال ثوانٍ، مو بكرة'],['Your reception board updates itself','لوحة الاستقبال تتحدث تلقائياً'],['What slow replies could be costing','كم ممكن يكلّفك التأخر بالرد'],['Start with a 14-day pilot','ابدأ بتجربة ١٤ يوماً']];
+const PARTS=[['#problem .two',440],['#demo',390],['.board .card',440],['#roi .two',440],['#pricing .card',440]];
+let moved=[],scene=-1,T=0,last=0,playing=false,ei=0,media=null,target;
+function show(i){moved.forEach(([el,mark])=>mark.replaceWith(el));moved=[];scene=i;if(i<0)return;
+const el=$(PARTS[i][0]),mark=document.createComment('');el.before(mark);$('#hold').append(el);$('#hold').style.width=PARTS[i][1]+'px';moved=[[el,mark]];$('#cap').textContent=CAP[i][+ar]}
+function fit(){if(!REC)return;const k=Math.min((innerHeight-110)/960,(innerWidth-16)/540);$('#frame').style.cssText=`width:${540*k}px;height:${960*k}px`;$('#stage').style.transform=`scale(${k})`;
+const h=$('#hold'),s=Math.min(504/h.offsetWidth,790/h.offsetHeight);h.style.transform=`scale(${s})`;$('#fit').style.cssText=`width:${h.offsetWidth*s}px;height:${h.offsetHeight*s}px`}
+const ASK=[['Hi, I’m interested in veneers. Can I book a consultation?','مرحبا، مهتمة بالفينير. ممكن أحجز استشارة؟']];
+const bot=x=>{S.busy=false;add('bot',x[+ar]);draw()},step=n=>{S.stage=n;if(n>=2)S.slot=0;draw()};
+function timeline(){const E=[[0,()=>show(0)],[6,()=>{show(1);S.msgs=[];draw()}]];
+const q=ASK[0],n=24;for(let i=1;i<=n;i++)E.push([6.3+i*2/n,()=>$('#text').value=q[+ar].slice(0,Math.ceil(q[+ar].length*i/n))]);
+E.push([8.6,()=>{$('#text').value='';add('me',q[+ar]);draw()}],[9,()=>{S.busy=true;draw()}],
+[10.4,()=>bot([`Good evening, thank you for messaging ${clinic()}. ${doc(0,0)} would be happy to see you. Which time suits you?`,`مساء النور، حياك الله في ${clinic()}. ${doc(0,1)} بانتظارك. أي موعد يناسبك؟`])],
+[12.6,()=>{S.picking=true;draw()}],[14.2,()=>{S.picking=false;add('me',SLOTS[0][+ar]);step(2)}],[14.8,()=>{S.busy=true;draw()}],
+[16,()=>{bot([`Held for you. Your QAR ${dep(0)} deposit link: pay.demo/LP-${dep(0)}`,`حجزنا لك الموعد. رابط العربون ${dep(0)} ر.ق: pay.demo/LP-${dep(0)}`]);add('sys',t(`${money(dep(0))} deposit link sent ✓`,`تم إرسال رابط العربون ${money(dep(0))} ✓`));draw()}],
+[18,()=>{show(2);S.slot=null;step(0)}],[19.3,()=>step(1)],[20.6,()=>step(2)],[21.9,()=>step(3)],[23.2,()=>step(4)],[25,()=>{show(3);ramp(0)}]);
+for(let i=1;i<=30;i++)E.push([25+i*.06,()=>ramp(i/30)]);
+E.push([30,()=>show(4)]);return E.sort((a,b)=>a[0]-b[0])}
+function ramp(p){defaults();const v=['#r1','#r2','#r3'].map(s=>+$(s).value);['#r1','#r2','#r3'].forEach((s,i)=>$(s).value=Math.round(v[i]*p));roi()}
+let TL=[];
+function restart(play){show(-1);reset(0);run++;S.busy=false;S.msgs=[];$('#text').value='';draw();defaults();roi();T=0;ei=0;TL=timeline();playing=play;last=performance.now();advance();fit()}
+function advance(){while(ei<TL.length&&TL[ei][0]<=T)TL[ei++][1]()}
+function tick(now){if(!REC)return;if(playing){T=Math.min(35,T+(now-last)/1000);advance();if(T>=35){playing=false;if(media)media.rec.stop()}}last=now;fit();
+if(media){const r=$('#stage').getBoundingClientRect(),v=media.video,k=v.videoWidth/innerWidth;media.ctx.drawImage(v,r.left*k,r.top*k,r.width*k,r.height*k,0,0,1080,1920)}
+$('#rpp').textContent=playing?'Pause':'Play';if(playing||!media)$('#rs').textContent=(media?'● Recording ':'')+Math.floor(T)+'s / 35s';requestAnimationFrame(tick)}
+function drop(){if(!media)return;const m=media;media=null;m.rec.onstop=null;if(m.rec.state!='inactive')m.rec.stop();m.stream.getTracks().forEach(x=>x.stop())}
+async function record(){drop();restart(false);
+const fail=x=>{restart(false);$('#rs').textContent=x};
+if(!navigator.mediaDevices?.getDisplayMedia||!window.MediaRecorder)return fail('Capture is not available here. Press Play and use your device screen recorder.');
+let stream;try{stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30,cursor:'never'},audio:false,preferCurrentTab:true,selfBrowserSurface:'include'})}catch(e){return fail('Capture was cancelled or blocked.')}
+const surface=stream.getVideoTracks()[0].getSettings().displaySurface;
+if(surface&&surface!='browser'){stream.getTracks().forEach(x=>x.stop());return fail('Choose “This tab”, not a window or screen.')}
+const video=document.createElement('video');video.muted=true;video.srcObject=stream;await video.play();
+const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const ctx=cv.getContext('2d');ctx.imageSmoothingQuality='high';
+const type=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));
+const rec=new MediaRecorder(cv.captureStream(30),{mimeType:type,videoBitsPerSecond:8e6}),parts=[];
+const slug=(C.clinic||'lusail-pearl').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g,'-').replace(/^-|-$/g,'')||'clinic';
+rec.ondataavailable=e=>e.data.size&&parts.push(e.data);
+rec.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(parts,{type}));a.download=`${slug}-qalam-demo${ar?'-ar':''}.${type.includes('mp4')?'mp4':'webm'}`;a.click();drop();$('#rs').textContent='Saved '+a.download};
+media={rec,stream,video,ctx};stream.getVideoTracks()[0].onended=()=>{drop();playing=false};
+setTimeout(()=>{if(!media||media.rec!==rec)return;restart(true);rec.start(1000)},900)}
+function openRec(){if(REC)return;$('#dr').close();REC=true;SC[0].lang=+ar;box.hidden=false;document.body.style.overflow='hidden';$('#rlang').textContent=ar?'English':'العربية';restart(false);requestAnimationFrame(tick)}
+function closeRec(){drop();playing=false;show(-1);REC=false;SC[0].lang=0;box.hidden=true;document.body.style.overflow='';$('#text').value='';defaults();roi();reset(0)}
+$('#rgo').onclick=record;$('#rx').onclick=closeRec;
+$('#rpp').onclick=()=>{if(T>=35)return restart(true);playing=!playing;last=performance.now();if(media&&media.rec.state!='inactive')playing?media.rec.resume():media.rec.pause()};
+$('#rre').onclick=()=>{if(media&&media.rec.state!='inactive')return record();drop();restart(true)};
+$('#rlang').onclick=()=>{drop();show(-1);SC[0].lang=+!ar;$('#lang').onclick();$('#rlang').textContent=ar?'English':'العربية';restart(false)};
+$('#ropen').onclick=openRec;
+if(Q.get('record')=='1')openRec();
+</script></body></html>
